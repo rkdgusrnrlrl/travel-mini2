@@ -16,6 +16,7 @@ services:
     environment:
       - OLLAMA_URL=http://sdt-ollama-class:11434        # 수업용 Ollama 컨테이너 (같은 네트워크에서는 컨테이너 이름이 주소)
       - DATA_DIR=/data
+      - PYTHONDONTWRITEBYTECODE=1                       # 호스트 마운트 폴더에 root 소유 __pycache__ 생성 방지
     volumes:
       - ./backend:/app                                  # 코드 동기화: 고치면 --reload 로 바로 반영 (다시 빌드하지 않음)
     command: uvicorn main:api --host 0.0.0.0 --port 8000 --reload
@@ -30,6 +31,7 @@ services:
       - "${DEPLOY_FRONTEND_PORT}:8501"
     environment:
       - BACKEND_URL=http://travel-mini-backend-${USER}:8000   # 내 백엔드 컨테이너 이름이 주소 (16명이 같은 네트워크라 서비스 이름 backend 는 겹침)
+      - PYTHONDONTWRITEBYTECODE=1                             # 호스트 마운트 폴더에 root 소유 __pycache__ 생성 방지
     volumes:
       - ./frontend:/app
     depends_on:

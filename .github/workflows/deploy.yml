@@ -70,6 +70,7 @@ jobs:
         run: >-
           ssh -o BatchMode=yes h200
           'docker rm -f travel-mini-backend-$USER travel-mini-frontend-$USER 2>/dev/null || true;
+          [ -d ~/llm/deploy/travel-mini ] && docker run --rm -v "$HOME/llm/deploy/travel-mini:/target" "travel-mini-backend:$USER" find /target -mindepth 1 -delete 2>/dev/null || true;
           rm -rf ~/llm/deploy/travel-mini && mkdir -p ~/llm/deploy/travel-mini &&
           tar -xf ~/deploy.tar -C ~/llm/deploy/travel-mini && rm ~/deploy.tar &&
           cp ~/llm/.h200-deploy/.env ~/llm/deploy/travel-mini/.env'
